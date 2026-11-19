@@ -1,4 +1,4 @@
-// DisplayBar — menu bar app with two features:
+// BetterDisplayOSS — menu bar app with two features:
 //  1. Brightness keys control the display under the mouse pointer
 //     (built-in/Apple displays via DisplayServices, external via DDC/CI).
 //  2. Disable / re-enable displays from the menu (private CGSConfigureDisplayEnabled).
@@ -274,7 +274,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { _ in
             brightness.refresh()
         }
-        NSLog("DisplayBar: accessibility=\(AXIsProcessTrusted()) inputMonitoring=\(CGPreflightListenEventAccess())")
+        NSLog("BetterDisplayOSS: accessibility=\(AXIsProcessTrusted()) inputMonitoring=\(CGPreflightListenEventAccess())")
         if !startEventTap() {
             // Active keyboard taps need Accessibility; recent macOS also gates them on Input Monitoring.
             AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
@@ -336,7 +336,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() }
             else { try SMAppService.mainApp.register() }
         } catch {
-            NSLog("DisplayBar: launch at login failed: \(error)")
+            NSLog("BetterDisplayOSS: launch at login failed: \(error)")
             NSSound.beep()
         }
     }

@@ -1,4 +1,4 @@
-# DisplayBar
+# BetterDisplayOSS
 
 A tiny macOS menu bar app (one Swift file, no dependencies) that does two things:
 
@@ -23,7 +23,7 @@ Requires an Apple Silicon Mac, macOS 13+, and Xcode command line tools.
 
 ```sh
 ./build.sh
-open build/DisplayBar.app
+open build/BetterDisplayOSS.app
 ```
 
 `build.sh` signs with your first *Apple Development* identity if you have one (so permissions survive rebuilds), otherwise ad-hoc. Override with `SIGN_ID=<identity> ./build.sh`.
@@ -33,8 +33,8 @@ On first launch grant **Accessibility** (and **Input Monitoring** if asked) in S
 ### Diagnostics
 
 ```sh
-build/DisplayBar.app/Contents/MacOS/DisplayBar --selftest   # pure-logic checks
-build/DisplayBar.app/Contents/MacOS/DisplayBar --probe      # list displays, DDC matches, read DDC brightness
+build/BetterDisplayOSS.app/Contents/MacOS/BetterDisplayOSS --selftest   # pure-logic checks
+build/BetterDisplayOSS.app/Contents/MacOS/BetterDisplayOSS --probe      # list displays, DDC matches, read DDC brightness
 ```
 
 ## Safety
@@ -59,4 +59,4 @@ Private symbols are resolved at runtime with `dlsym`, so they may break in a fut
 
 ## License
 
-[MIT](LICENSE). Not affiliated with any commercial display utility.
+[MIT](LICENSE). Independent open-source project, not affiliated with or endorsed by BetterDisplay or its developer.
